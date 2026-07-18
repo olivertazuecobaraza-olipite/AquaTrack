@@ -1,0 +1,36 @@
+-- Esquema real de marcas (docs/01_my_times §3). Sustituye al placeholder de Fase 0.
+-- Sin column adapters: la fecha se guarda como texto ISO-8601 y la duración como
+-- milisegundos (INTEGER/Long); la conversión a los tipos de dominio (LocalDate,
+-- Duration) vive en el mapper de `data`, no cruza a `domain`. El estilo se guarda
+-- como el `name` del enum Estilo. `esPersonalBest` NO se persiste: es derivado
+-- (lo calcula el repositorio al leer, ver PersonalBestCalculator).
+CREATE TABLE MarcaEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    userId TEXT NOT NULL,
+    estilo TEXT NOT NULL,
+    distanciaMetros INTEGER NOT NULL,
+    largos INTEGER NOT NULL,
+    fechaIso TEXT NOT NULL,
+    tiempoMillis INTEGER NOT NULL
+);
+
+-- Acelera la lectura reactiva por usuario ordenada por fecha.
+CREATE INDEX marca_user_fecha ON MarcaEntity(userId, fechaIso);
+
+selectByUser:
+SELECT *
+FROM MarcaEntity
+WHERE userId = :userId
+ORDER BY fechaIso DESC, id DESC;
+
+-- Escritura usada por el timer (Fase 2, productor de marcas).
+insertMarca:
+INSERT OR REPLACE INTO MarcaEntity(id, userId, estilo, distanciaMetros, largos, fechaIso, tiempoMillis)
+VALUES (:id, :userId, :estilo, :distanciaMetros, :largos, :fechaIso, :tiempoMillis);
+
+deleteByUser:
+DELETE FROM MarcaEntity WHERE userId = :userId;
+
+-- Borrado de una marca puntual (swipe-to-delete en my_times / detalle de nadador).
+deleteById:
+DELETE FROM MarcaEntity WHERE id = :id;

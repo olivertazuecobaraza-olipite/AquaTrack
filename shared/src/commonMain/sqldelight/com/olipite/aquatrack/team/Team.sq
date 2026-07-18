@@ -1,0 +1,40 @@
+-- Equipos y roster local (docs/04_team §2.1, modelo "papel y boli").
+-- `roles` se guarda como texto separado por comas (p. ej. "OWNER,COACH,SWIMMER");
+-- se mapea a Set<TeamRole> en el mapper de `data`, no cruza a `domain`.
+-- `showTimesToTeam`/`appearInRanking` como INTEGER 0/1 (sin adapter de Boolean,
+-- mismo criterio manual que el resto del esquema del proyecto).
+CREATE TABLE TeamEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    inviteCode TEXT NOT NULL,
+    ownerId TEXT NOT NULL
+);
+
+CREATE TABLE TeamMemberEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    teamId TEXT NOT NULL,
+    displayName TEXT NOT NULL,
+    roles TEXT NOT NULL,
+    showTimesToTeam INTEGER NOT NULL,
+    appearInRanking INTEGER NOT NULL
+);
+
+CREATE INDEX team_member_team ON TeamMemberEntity(teamId);
+
+selectTeamById:
+SELECT *
+FROM TeamEntity
+WHERE id = :id;
+
+selectMembersByTeam:
+SELECT *
+FROM TeamMemberEntity
+WHERE teamId = :teamId;
+
+insertTeam:
+INSERT INTO TeamEntity(id, name, inviteCode, ownerId)
+VALUES (:id, :name, :inviteCode, :ownerId);
+
+insertMember:
+INSERT OR REPLACE INTO TeamMemberEntity(id, teamId, displayName, roles, showTimesToTeam, appearInRanking)
+VALUES (:id, :teamId, :displayName, :roles, :showTimesToTeam, :appearInRanking);

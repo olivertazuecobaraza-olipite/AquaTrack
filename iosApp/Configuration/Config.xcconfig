@@ -1,0 +1,12 @@
+TEAM_ID=
+
+PRODUCT_NAME=AquaTrack
+PRODUCT_BUNDLE_IDENTIFIER=com.olipite.aquatrack.AquaTrack$(TEAM_ID)
+
+CURRENT_PROJECT_VERSION=1
+MARKETING_VERSION=1.0
+
+// SQLDelight native-driver requiere libsqlite3. El framework "Shared" es estático
+// (isStatic = true en shared/build.gradle.kts), por lo que el auto-linkado de
+// SQLDelight (linkSqlite) no aplica y hay que enlazar sqlite3 manualmente aquí.
+OTHER_LDFLAGS = $(inherited) -lsqlite3

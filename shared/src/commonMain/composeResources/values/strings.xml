@@ -1,0 +1,326 @@
+<resources>
+    <!-- Barra de navegación inferior (etiquetas visibles solo en el destino activo) -->
+    <string name="nav_times">Mis Tiempos</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_timer">Timer</string>
+    <string name="nav_team">Team</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Pantallas placeholder de Fase 0 (se reemplazan en Fases 1-5) -->
+    <string name="screen_times_title">MIS TIEMPOS</string>
+    <string name="screen_times_subtitle">Tus marcas registradas</string>
+    <string name="screen_stats_title">ESTADÍSTICAS</string>
+    <string name="screen_stats_subtitle">Tu progreso en el tiempo</string>
+    <string name="screen_timer_title">CRONÓMETRO</string>
+    <string name="screen_timer_subtitle">Prepara tu sesión antes de nadar</string>
+    <!-- screen_team_title/subtitle: vista SIN equipo (crear). Con equipo usa team_panel_title/subtitle -->
+    <string name="screen_team_title">CREAR EQUIPO</string>
+    <string name="screen_team_subtitle">Crea tu equipo local y añade nadadores</string>
+    <string name="screen_profile_title">PERFIL</string>
+    <string name="screen_profile_subtitle">Tu información y preferencias</string>
+
+    <!-- ===================== Común (componentes compartidos) ===================== -->
+
+    <!-- Swipe-to-delete (SwipeToDeleteCard, reutilizado por my_times y detalle de nadador) -->
+    <string name="common_delete_swipe_emoji">🗑️</string>
+    <string name="common_delete_confirm_title">¿Eliminar este tiempo?</string>
+    <string name="common_delete_confirm_message">Esta acción no se puede deshacer.</string>
+    <string name="common_delete_confirm_action">Eliminar</string>
+    <string name="common_delete_cancel_action">Cancelar</string>
+
+    <!-- ===================== Página my_times (Mis Tiempos) ===================== -->
+
+    <!-- Encabezado de saludo (comp_encabezado_saludo). %1$s = nombre / equipo -->
+    <string name="my_times_greeting">Hola, %1$s! 👋</string>
+    <string name="my_times_team">Equipo: %1$s</string>
+
+    <!-- KPIs (common_tarjeta_kpi). Convención de color de la ficha: Mejor tiempo→accent, Sesiones→success -->
+    <string name="my_times_kpi_best_emoji">🏆</string>
+    <string name="my_times_kpi_best_label">Mejor tiempo</string>
+    <!-- %1$d = distancia en metros, %2$s = estilo -->
+    <string name="my_times_kpi_best_subtitle">%1$dm %2$s</string>
+    <string name="my_times_kpi_sessions_emoji">📅</string>
+    <string name="my_times_kpi_sessions_label">Sesiones</string>
+    <string name="my_times_kpi_sessions_subtitle">este mes</string>
+    <string name="my_times_kpi_empty_value">—</string>
+
+    <!-- Acciones (common_boton_primario) -->
+    <string name="my_times_action_start_emoji">⏱</string>
+    <string name="my_times_action_start">Iniciar sesión</string>
+    <string name="my_times_action_progress_emoji">📊</string>
+    <string name="my_times_action_progress">Ver progreso</string>
+
+    <!-- Encabezado de sección (comp_encabezado_seccion) -->
+    <string name="my_times_section_recent">Sesiones recientes</string>
+
+    <!-- Tarjeta de sesión (comp_tarjeta_sesion). %1$d = distancia, %2$d = largos -->
+    <string name="my_times_session_meta">%1$dm · %2$d largos</string>
+    <string name="my_times_session_cd">Marca de %1$s, %2$s, tiempo %3$s</string>
+
+    <!-- Estado vacío (common_estado_vacio) -->
+    <string name="my_times_empty_emoji">🏊</string>
+    <string name="my_times_empty_message">Aún no tienes sesiones — pulsa Iniciar sesión para registrar tu primera marca</string>
+
+    <!-- Estado de error -->
+    <string name="my_times_error_emoji">😕</string>
+    <string name="my_times_error_message">No pudimos cargar tus tiempos</string>
+    <string name="my_times_error_retry">Reintentar</string>
+
+    <!-- Etiquetas de estilo de nado (common_badge_estilo) -->
+    <string name="estilo_libre">Libre</string>
+    <string name="estilo_espalda">Espalda</string>
+    <string name="estilo_braza">Braza</string>
+    <string name="estilo_mariposa">Mariposa</string>
+    <string name="estilo_estilos">Estilos</string>
+
+    <!-- Fecha legible corta "Mié 2 Jul". %1$s = día semana, %2$d = día, %3$s = mes -->
+    <string name="date_short_format">%1$s %2$d %3$s</string>
+    <string name="dow_mon">Lun</string>
+    <string name="dow_tue">Mar</string>
+    <string name="dow_wed">Mié</string>
+    <string name="dow_thu">Jue</string>
+    <string name="dow_fri">Vie</string>
+    <string name="dow_sat">Sáb</string>
+    <string name="dow_sun">Dom</string>
+    <string name="month_jan">Ene</string>
+    <string name="month_feb">Feb</string>
+    <string name="month_mar">Mar</string>
+    <string name="month_apr">Abr</string>
+    <string name="month_may">May</string>
+    <string name="month_jun">Jun</string>
+    <string name="month_jul">Jul</string>
+    <string name="month_aug">Ago</string>
+    <string name="month_sep">Sep</string>
+    <string name="month_oct">Oct</string>
+    <string name="month_nov">Nov</string>
+    <string name="month_dec">Dic</string>
+
+    <!-- ===================== Página timer (Cronómetro) ===================== -->
+
+    <!-- Encabezado de página (common_encabezado_pagina) -->
+    <string name="timer_title_emoji">⏱</string>
+    <string name="timer_subtitle_listo">Pulsa Iniciar cuando estés en el agua</string>
+    <string name="timer_subtitle_cronometrando">Registra tu sesión de entrenamiento</string>
+
+    <!-- Selector de modalidad (comp_selector_modalidad) -->
+    <string name="timer_selector_estilo_emoji">🏊</string>
+    <string name="timer_selector_estilo_label">Estilo</string>
+    <string name="timer_selector_distancia_emoji">📏</string>
+    <string name="timer_selector_distancia_label">Distancia</string>
+    <!-- %1$d = distancia en metros -->
+    <string name="timer_distance_option">%1$dm</string>
+
+    <!-- Chip de modalidad (comp_chip_modalidad). %1$s = estilo, %2$d = distancia -->
+    <string name="timer_modality_chip_emoji">🏊</string>
+    <string name="timer_modality_chip">%1$s · %2$dm</string>
+
+    <!-- Display del cronómetro (comp_display_cronometro). %1$s = tiempo formateado -->
+    <string name="timer_current_lap">Largo actual: %1$s</string>
+    <string name="timer_reference_pb">PB: %1$s</string>
+    <string name="timer_reference_promedio">Promedio: %1$s</string>
+
+    <!-- Botones de acción (common_boton_primario) -->
+    <string name="timer_action_ready_emoji">✅</string>
+    <string name="timer_action_ready">Listo para nadar</string>
+    <string name="timer_action_start_emoji">▶️</string>
+    <string name="timer_action_start">Iniciar</string>
+    <string name="timer_action_pause_emoji">⏸</string>
+    <string name="timer_action_pause">Pausar</string>
+    <string name="timer_action_resume_emoji">▶️</string>
+    <string name="timer_action_resume">Reanudar</string>
+    <string name="timer_action_lap_emoji">🏊</string>
+    <string name="timer_action_lap">Largo</string>
+    <string name="timer_action_save_emoji">✅</string>
+    <string name="timer_action_save">Guardar</string>
+    <string name="timer_action_restart_emoji">↻</string>
+    <string name="timer_action_restart">Reiniciar</string>
+
+    <!-- Diálogo de confirmación de reinicio (comp_dialogo_confirmacion) -->
+    <string name="timer_restart_confirm_message">¿Descartar el tiempo actual?</string>
+    <string name="timer_restart_confirm_cancel">Cancelar</string>
+    <string name="timer_restart_confirm_discard">Descartar</string>
+
+    <!-- Confirmación de guardado (transitoria) -->
+    <string name="timer_saved_confirmation">✅ Marca guardada</string>
+
+    <!-- ===================== Página my_stats (Estadísticas) ===================== -->
+
+    <string name="stats_title_emoji">📊</string>
+
+    <!-- Panel de filtros (comp_panel_filtros) -->
+    <string name="stats_filter_distancia_emoji">📏</string>
+    <string name="stats_filter_distancia_label">Distancia</string>
+    <string name="stats_filter_estilo_emoji">🏊</string>
+    <string name="stats_filter_estilo_label">Estilo</string>
+    <string name="stats_filter_todos">Todos</string>
+
+    <!-- Gráfico de evolución (comp_grafico_evolucion) -->
+    <string name="stats_chart_title_emoji">⏱</string>
+    <string name="stats_chart_title">TIEMPO POR SESIÓN (SEG)</string>
+    <string name="stats_chart_empty_by_filter">Sin marcas para este filtro</string>
+    <string name="stats_chart_content_description">Gráfico de evolución del tiempo por sesión</string>
+
+    <!-- KPIs (common_tarjeta_kpi). Convención de la ficha: Mejor tiempo→success, Promedio→accent -->
+    <string name="stats_kpi_best_emoji">🏆</string>
+    <string name="stats_kpi_best_label">Mejor tiempo</string>
+    <string name="stats_kpi_average_emoji">📊</string>
+    <string name="stats_kpi_average_label">Promedio</string>
+
+    <!-- Estado vacío global (sin ninguna marca) -->
+    <string name="stats_empty_emoji">📈</string>
+    <string name="stats_empty_message">Aún no tienes marcas registradas — cronometra tu primera sesión para ver tu progreso</string>
+
+    <!-- Estado de error -->
+    <string name="stats_error_emoji">😕</string>
+    <string name="stats_error_message">No pudimos cargar tus estadísticas</string>
+    <string name="stats_error_retry">Reintentar</string>
+
+    <!-- ===================== Página profile_settings (Perfil) ===================== -->
+
+    <string name="profile_title_emoji">⚙️</string>
+
+    <!-- Tarjeta de perfil (comp_tarjeta_perfil) -->
+    <string name="profile_avatar_content_description">Foto de perfil. Toca para cambiarla, mantén pulsado para ampliarla</string>
+    <string name="profile_avatar_placeholder_emoji">🏊</string>
+
+    <!-- Tarjetas de dato (comp_tarjeta_dato) -->
+    <string name="profile_license_emoji">#</string>
+    <string name="profile_license_label">Número de licencia</string>
+    <string name="profile_license_empty">Sin licencia</string>
+    <string name="profile_team_emoji">🏊</string>
+    <string name="profile_team_label">Equipo</string>
+    <string name="profile_team_empty">Sin equipo</string>
+
+    <!-- Secciones desplegables (comp_seccion_desplegable) -->
+    <string name="profile_section_objectives_emoji">◎</string>
+    <string name="profile_section_objectives">MIS OBJETIVOS</string>
+    <string name="profile_section_notifications_emoji">🔔</string>
+    <string name="profile_section_notifications">NOTIFICACIONES</string>
+    <string name="profile_section_privacy_emoji">🔒</string>
+    <string name="profile_section_privacy">PRIVACIDAD</string>
+    <string name="profile_section_sports_emoji">🎽</string>
+    <string name="profile_section_sports">CONFIGURACIÓN DEPORTIVA</string>
+
+    <!-- Lista de objetivos (comp_lista_objetivos) — siempre vacía en este alcance, docs §7.3 -->
+    <string name="profile_goals_empty_emoji">🎯</string>
+    <string name="profile_goals_empty_message">Aún no tienes objetivos registrados</string>
+
+    <!-- Filas de ajuste — Notificaciones (comp_fila_ajuste + comp_interruptor) -->
+    <string name="profile_setting_notify_training">Recordatorio de entrenamiento</string>
+    <string name="profile_setting_notify_team_record">Nuevos récords del equipo</string>
+    <string name="profile_setting_notify_coach">Mensajes del entrenador</string>
+
+    <!-- Filas de ajuste — Privacidad -->
+    <string name="profile_setting_show_times_mode">Mostrar mis tiempos al equipo</string>
+    <string name="profile_show_times_public">Público</string>
+    <string name="profile_show_times_team_only">Solo equipo</string>
+    <string name="profile_show_times_private">Privado</string>
+    <string name="profile_setting_appear_in_ranking">Aparecer en el ranking del equipo</string>
+    <string name="profile_setting_keep_logged_in">Mantener sesión iniciada</string>
+
+    <!-- Filas de ajuste — Configuración Deportiva -->
+    <string name="profile_setting_pool_size">Tamaño de piscina</string>
+    <!-- %1$d = tamaño en metros -->
+    <string name="profile_pool_size_option">%1$dm</string>
+    <string name="profile_setting_favorite_filter">Filtro favorito</string>
+    <string name="profile_favorite_filter_none">Sin preferencia</string>
+
+    <!-- Historial rápido (comp_historial_rapido) -->
+    <string name="profile_history_title">TU HISTORIAL RÁPIDO</string>
+    <string name="profile_history_sessions_emoji">📅</string>
+    <string name="profile_history_sessions_label">Sesiones</string>
+    <string name="profile_history_best_emoji">🏆</string>
+    <string name="profile_history_best_label">Mejor</string>
+    <string name="profile_history_strokes_emoji">🔄</string>
+    <string name="profile_history_strokes_label">Estilos</string>
+
+    <!-- Modo edición (comp_campo_texto) -->
+    <string name="profile_edit_full_name_label">Nombre completo</string>
+    <string name="profile_edit_username_label">Username</string>
+    <string name="profile_edit_full_name_error">El nombre debe tener entre 2 y 60 caracteres</string>
+    <string name="profile_edit_username_error">El usuario debe tener entre 3 y 20 caracteres</string>
+
+    <!-- Acciones -->
+    <string name="profile_action_edit_emoji">✏️</string>
+    <string name="profile_action_edit">Editar perfil</string>
+    <string name="profile_action_save">Guardar</string>
+    <string name="profile_action_cancel">Cancelar</string>
+    <string name="profile_action_logout_emoji">⤴</string>
+    <string name="profile_action_logout">Cerrar sesión</string>
+    <string name="profile_action_activate_account">Activar cuenta</string>
+    <string name="profile_action_coming_soon">Disponible próximamente</string>
+
+    <!-- Error transitorio al persistir un ajuste -->
+    <string name="profile_settings_error">No se pudo guardar el ajuste, se ha revertido</string>
+
+    <!-- ===================== Página team (Equipo) ===================== -->
+
+    <string name="team_title_emoji">🤝</string>
+
+    <!-- Roles (common_badge_rol) -->
+    <string name="team_role_owner">Owner</string>
+    <string name="team_role_coach">Entrenador</string>
+    <string name="team_role_swimmer">Nadador</string>
+
+    <!-- Formulario crear equipo (repurposed comp_formulario_codigo, docs/04_team §1 resolución de alcance) -->
+    <string name="team_create_label">NOMBRE DEL EQUIPO</string>
+    <string name="team_create_placeholder">EJ: DELFINES FC</string>
+    <string name="team_create_action_emoji">🤝</string>
+    <string name="team_create_action">Crear equipo</string>
+
+    <!-- Cabecera del equipo (comp_cabecera_equipo) -->
+    <string name="team_panel_title">EQUIPO</string>
+    <!-- %1$s = nombre del equipo -->
+    <string name="team_panel_subtitle">%1$s</string>
+    <string name="team_invite_code_label">Código de invitación</string>
+    <string name="team_members_count_emoji">👥</string>
+    <!-- %1$d = número de miembros -->
+    <string name="team_members_count">%1$d miembros</string>
+
+    <!-- Conmutador de pestañas (comp_pestanas_equipo) -->
+    <string name="team_tab_ranking_emoji">🏆</string>
+    <string name="team_tab_ranking">Ranking</string>
+    <string name="team_tab_members_emoji">👥</string>
+    <string name="team_tab_members">Integrantes</string>
+
+    <!-- Fila de ranking (comp_fila_ranking) -->
+    <string name="team_ranking_empty_emoji">🏊</string>
+    <string name="team_ranking_empty_message">Nadie tiene marcas en esta modalidad todavía</string>
+
+    <!-- Fila de integrante (comp_fila_integrante) -->
+    <string name="team_members_empty_emoji">👥</string>
+    <string name="team_members_empty_message">Tu equipo aún no tiene más integrantes — compárteles el código para que se unan cuando esté disponible</string>
+    <string name="team_member_you_suffix">(tú)</string>
+
+    <!-- Añadir integrante -->
+    <string name="team_add_member_action_emoji">➕</string>
+    <string name="team_add_member_action">Añadir nadador</string>
+    <string name="team_add_member_title">NUEVO NADADOR</string>
+    <string name="team_add_member_name_label">Nombre</string>
+    <string name="team_add_member_name_placeholder">EJ: MARÍA GARCÍA</string>
+    <string name="team_add_member_confirm">Añadir</string>
+    <string name="team_add_member_cancel">Cancelar</string>
+
+    <!-- Detalle de integrante / Perfil Privado -->
+    <string name="team_member_detail_back">← Volver</string>
+    <string name="team_member_private_emoji">🔒</string>
+    <string name="team_member_private_title">Perfil Privado</string>
+    <string name="team_member_no_marks_emoji">🏊</string>
+    <string name="team_member_no_marks_message">Aún no hay marcas registradas para este nadador</string>
+
+    <!-- Formulario anotar tiempo (comp_formulario_anotar_tiempo, nuevo — docs/04_team §1 resolución de alcance) -->
+    <string name="team_record_mark_action_emoji">⏱</string>
+    <string name="team_record_mark_action">Anotar tiempo</string>
+    <string name="team_record_mark_title">ANOTAR TIEMPO</string>
+    <string name="team_record_mark_style_label">Estilo</string>
+    <string name="team_record_mark_distance_label">Distancia</string>
+    <string name="team_record_mark_time_label">Tiempo (segundos)</string>
+    <string name="team_record_mark_time_placeholder">EJ: 65.30</string>
+    <string name="team_record_mark_confirm">Guardar</string>
+    <string name="team_record_mark_cancel">Cancelar</string>
+
+    <!-- Estado de error -->
+    <string name="team_error_emoji">😕</string>
+    <string name="team_error_message">No pudimos cargar tu equipo</string>
+    <string name="team_error_retry">Reintentar</string>
+</resources>
